@@ -1,0 +1,47 @@
+{
+  "configuration": {
+    "paths_main": 100000,
+    "paths_long": 100000,
+    "dt": 0.001,
+    "rhos": [
+      0.0,
+      0.02,
+      0.05
+    ],
+    "y0": [
+      0.5,
+      1.0,
+      2.0
+    ],
+    "horizons": [
+      1.0,
+      5.0,
+      10.0
+    ],
+    "n_laws_T1": 26,
+    "runtime_s": 2310.8037145137787
+  },
+  "n_configurations_tested": 324,
+  "total_violations_exact_pair": 0.0,
+  "max_rel_excess_over_all": 0.0,
+  "min_lambda_over_all_laws_ahat": 0.0,
+  "max_lambda_over_all_laws_ahat": 0.04408163265306123,
+  "lam_neg_frac_max": 0.0,
+  "euler_viol_freq_max_over_refinement": 0.0,
+  "identity_rel_rms_dt_1_over_1000_max_ahat": 4.0687453296651285e-05,
+  "oracle_Pstar_max_abs_Y_minus_Ybar": 0.0,
+  "ks_oracle_rejection_rate": 0.0,
+  "ks_oracle_min_p": 0.10789294106483793,
+  "ks_ahat_rejection_rate": 1.0,
+  "ks_ahat_min_p": 3.0839632208522344e-220,
+  "spearman_theta_vs_rel_gap_oracle": 0.9998068565892174,
+  "spearman_theta_vs_rel_gap_ahat": 0.9961476146366246,
+  "spearman_theta_vs_penalty_ahat": 0.9961476146366246,
+  "max_abs_err_lambda_closed_form": 4.649058915617843e-16,
+  "min_lambda_oracle": 0.0,
+  "max_abs_err_gap_closed_form": 4.440892098500626e-16,
+  "rel_gap_oracle_at_Pstar": 0.0,
+  "rel_gap_ahat_at_Pstar": 0.0007244241310857428,
+  "identity_rms_loglog_slope_in_dt_markov_ahat": 1.1943499190689533,
+  "identity_rms_loglog_slope_in_dt_markov_oracle": 0.9997591187799313
+}
