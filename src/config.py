@@ -61,6 +61,12 @@ EXP3_IDENTITY_PATHS = 2000  # paths used for the transform-identity check
 EXP3_CONST_MU = (0.06, 0.075, 0.09, 0.105, 0.12)  # drift grid of constant laws
 EXP3_CONST_SIGMA = (0.15, 0.20, 0.25, 0.30, 0.35)  # volatility grid of constant laws
 
+EXP3_ORACLE_PATHS = 10000  # paths for the oracle-coefficient (q = beta(sigma^2)) runs; not specified in the paper
+EXP3_LONG_LAWS = ((0.06, 0.35), (0.12, 0.15), (0.09, 0.25), (0.12, 0.35))  # constant laws run at T = 5, 10 (plus Markov law)
+EXP3_LONG_PATHS_RUN = 100000  # paths per law at T = 5, 10
+EXP3_LONG_CHUNK = 500  # paths per chunk at T = 5, 10 (memory control)
+EXP3_REFINE_PATHS = 2000  # paths per law in the dt-refinement and transform-identity tables
+
 # ---------------------------------------------------------------- Experiment 4
 EXP4_DELTA = 0.3  # shortfall fraction delta, L(h) = delta h, D = 1 (Sec. 4.1)
 EXP4_GAMMA = 0.4  # power-utility exponent of the discounted regime
@@ -69,13 +75,13 @@ EXP4_GAMMA_UNDISC = -1.0  # exponent of the bounded-above power utility for rho 
 EXP4_RHO_UNDISC = 0.0  # no discounting
 EXP4_H0 = 1.0  # initial habit h
 EXP4_X0 = 20.0  # initial wealth x > l(h)/r = 10
-EXP4_DT = 1.0 / 100.0  # time step (years) of the strategy simulation
+EXP4_DT = 1.0 / 200.0  # time step (years) of the strategy simulation; not specified in the paper
 EXP4_T_MAX_DISC = 60.0  # truncation horizon (years), rho = 0.03
 EXP4_T_MAX_UNDISC = 60.0  # truncation horizon (years), rho = 0
 EXP4_N_PATHS_PAPER = 100000  # paths per law
-EXP4_N_PATHS_RUN = 10000  # executed paths per law
+EXP4_N_PATHS_RUN = 200  # executed paths per law
 EXP4_CHUNK = 1000  # paths per chunk
-EXP4_VOL_WINDOW = 0.05  # differencing window (years) of the aggregator
+EXP4_VOL_WINDOW = 0.5  # differencing window (years) of the volatility aggregator, Lemma 3.2; not specified in the paper
 EXP4_ETA_MIN = 1e-3  # lower end of the eta = y h^(1-gamma) grid for the dual value
 EXP4_ETA_MAX = 1e3  # upper end of the eta grid
 EXP4_N_ETA = 4001  # eta grid points of the finite-difference check
@@ -85,3 +91,9 @@ EXP4_CONST_SIGMA = (0.15, 0.25, 0.35)  # volatilities of the constant test laws
 EXP4_ORDERING_TOL = 1e-9  # relative tolerance in the pathwise ordering checks
 
 LOG4 = math.log(4.0)  # theoretical decay rate of the L2 error in n, eq. (3.27)
+EXP4_ORACLE_LAWS = ((0.06, 0.35), (0.12, 0.15))  # constant laws also run with exact coefficients q = beta(sigma^2) (plus the Markov law)
+EXP4_AUX_SEED_OFFSET = 4000  # seed offset of the experiment-4 random streams; not specified in the paper
+EXP4_X_FLOOR_TOL = 1e-9  # tolerance of the pathwise ordering and admissibility checks
+EXP4_ODE_CHECK_POINTS = 400  # points at which the dual ODE and boundary residuals are evaluated
+EXP4_Y_GRID = 20001  # points of the log-spaced y grid for the Legendre minimisation of eq. (4.5)
+EXP4_TEST_XH = ((20.0, 1.0), (40.0, 2.0), (15.0, 1.0), (30.0, 1.0))  # (x, h) pairs of the deterministic identity (4.5)
