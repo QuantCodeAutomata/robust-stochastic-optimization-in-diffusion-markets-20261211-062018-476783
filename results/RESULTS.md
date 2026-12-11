@@ -35,9 +35,9 @@ eigenvalue/rotation parametrisation of a; 40 multi-start SLSQP runs plus global 
 | Statistical check q'(mu - r 1) >= kappa*^2, fraction of draws | 100 % | 100 % in both d; minimum margin 2.6e-5 (d=1), 6.6e-4 (d=2); mean margin 0.01444 (95 % CI 0.01432-0.01456, d=1), 0.02995 (CI 0.02973-0.03011, d=2) | reproduced |
 | Equality at the worst-case pair only | margin 0 at (mu*, sigma*) | margin 0.0 at (mu_min, sigma_max) (d=1); no Sobol draw has margin below 1e-10 | reproduced |
 
-Findings specific to d = 2: eq. (2.1) has a continuum of minimisers. All 40 multi-start runs reach kappa* = 0.1212183 with
-sigma* = 0.35 I rotated by arbitrary orthogonal factors that leave sigma^2 = 0.35^2 I unchanged;
-the margin at the minimiser is 1e-18 for the three tested sigma-perp values (0.15, 0.25, 0.35). The cvxpy QP for p(a)
+Findings specific to d = 2: the minimiser of eq. (2.1) is not unique. All 40 multi-start runs reach kappa* = 0.1212183, with
+mu* = (0.06, 0.06) and a spread of 0.055 in the entries of sigma* across starts; only the eigenvalue of sigma along (1, 1) must equal 0.35. The margin
+q'(mu - r 1) - kappa*^2 is below 1e-17 for minimisers with perpendicular eigenvalue 0.15, 0.25 and 0.35. The cvxpy QP for p(a)
 agrees with the exact slice solution to 1.7e-8.
 
 ## Pathwise Aggregation of Volatility and Stochastic Integrals across Nondominated Laws (Lemmas 3.2-3.4)
@@ -53,7 +53,7 @@ Runtime 191 s.
 | Lemma 3.1 identities used inside the experiment | exact | max abs 3.5e-18 | reproduced |
 | Slope of log E sup abs(I^n - I^P)^2 against n, n = 2..7, mean over laws (T = 1) | -log 4 = -1.386 | -1.088 (range -1.231 to -0.920) | partially reproduced |
 | Same, n = 4..6 | -1.386 | -1.303 (range -1.412 to -1.134) | reproduced (6 % off) |
-| Same, n = 2..5 | -1.386 | -0.879 | not reproduced (37 % off) |
+| Same, n = 2..5 | -1.386 | -0.879 | partially reproduced (37 % off) |
 | Dependence of the error on dt (discretisation study, mean slope n = 2..7, three laws) | slope approaches -1.386 as dt -> 0 | dt = 1/630 -> 1/5040: constant-P* law -0.959 -> -1.113, Markov -1.098 -> -1.195, sinusoidal -1.191 -> -1.254; n = 4..6 slopes -1.26 -> -1.39, -1.33 -> -1.42, -1.35 -> -1.44 | reproduced (slope moves towards the theoretical value as dt shrinks) |
 | a_hat recovers a^P: L1 error integral abs(a_hat - sigma^2) dt (T = 1 value of the three studied laws) | small, shrinks under refinement | 0.0156 -> 0.0089 (P*), 0.0165 -> 0.0082 (Markov), 0.0130 -> 0.0079 (sinusoidal) as dt goes 1/630 -> 1/5040 | reproduced |
 | Aggregator validity: E (I_t - I^P_t)^2 at t in {T/4, T/2, T}, n = 7, all laws and T | approx 0 | max 1.15e-5, median 4.3e-7 (99 values) | reproduced |
@@ -118,9 +118,9 @@ Saddle point (4.6) (`exp4_saddle_point.csv`; payoff J of the robust strategy aga
 |---|---|---|---|
 | J at P* = (0.06, 0.35), discounted, aggregated coefficients | equals v = 55.391 | 55.361 (SE 0.057), gap -0.029 | reproduced (within 0.5 SE) |
 | J at P*, discounted, exact coefficients | equals v | 55.416 (SE 0.054), gap +0.025 | reproduced |
-| J at P*, undiscounted, aggregated / exact | equals v = -410.006 | -409.703 (SE 0.464) / -409.611 (SE 0.444) | reproduced (within 0.7 SE) |
-| J >= v for all other laws, discounted (9 laws, aggregated, plus Markov and 2 exact-coefficient variants) | J - v >= 0 | all > 0: smallest gap +2.66 (sigma = 0.25, mu = 0.06), largest +70.8 (0.12, 0.15) | reproduced |
-| J >= v for all other laws, undiscounted | J - v >= 0 | all > 0: smallest gap +22.1, largest +205.7 | reproduced |
+| J at P*, undiscounted, aggregated / exact | equals v = -410.006 | -409.703 (SE 0.464) / -409.611 (SE 0.444) | reproduced (gap +0.30 / +0.40, within 0.9 SE) |
+| J >= v for all other laws, discounted (9 laws, aggregated, plus Markov and 2 exact-coefficient variants) | J - v >= 0 | all > 0: smallest gap +2.66 (mu = 0.06, sigma = 0.25), largest +75.9 (exact coefficients, mu = 0.12, sigma = 0.15) | reproduced |
+| J >= v for all other laws, undiscounted | J - v >= 0 | all > 0: smallest gap +22.1 (mu = 0.06, sigma = 0.25), largest +209.4 (exact coefficients, mu = 0.12, sigma = 0.15) | reproduced |
 | Infimum over laws attained at (mu_min, sigma_max) | at P* | the smallest J among all test laws is at P* in both regimes; J increases with mu and decreases with sigma on the grid | reproduced |
 | Markov-switching law | J >= v | discounted +12.2 (SE 0.07), undiscounted +81.3 (SE 0.35) | reproduced |
 
@@ -130,7 +130,7 @@ Admissibility and orderings (same file, per law):
 |---|---|---|---|
 | l(H) <= c <= H | holds | min c - delta H >= 0.0021, max c - H = 0.0, all laws, both regimes | reproduced |
 | X >= 0 | holds | min X over all paths: 8.82 (discounted), 14.7 (undiscounted); strictly positive in every law | reproduced |
-| X >= l(H)/r = delta H/r (not required by the paper's admissibility) | not asserted | with aggregated coefficients 0.0-1.0 % of discounted paths fall below the floor (largest fraction 1.04 % at P*, 0.48 % Markov), none in the undiscounted regime | not applicable |
+| X >= l(H)/r = delta H/r (not required by the paper's admissibility) | not asserted | with aggregated coefficients up to 0.90 % of discounted paths fall below the floor (0.90 % at P*, 0.28 % Markov; 0.0025 % at P* with exact coefficients), none in the undiscounted regime | not applicable |
 | Orderings (4.8), (4.9), (4.11), (4.12) pathwise | hold | violation fraction 0 for all laws and regimes; most negative slack -4e-12 (rounding) | reproduced |
 | H equals the running maximum of c, relative gap | coincide | max relative gap 4.0e-2 (discounted), 1.2e-2 (undiscounted), at dt = 1/200 | partially reproduced |
 | Wealth X equals -J_y(Y, H) | identity | max relative deviation along paths 0.47 (discounted, aggregated), 0.04 (undiscounted); exact-coefficient variants 0.13 / 0.005 | partially reproduced |
@@ -157,7 +157,7 @@ grid, so their dependence on dt was not isolated.
 - Experiment 4, undiscounted regime: the paper does not state a normalisation that makes the undiscounted payoff finite; the
   bounded-above power utility u(z) = -1/z with T_max = 60 years and the continuation value at T_max is used. The sign of the
   value is negative (u < 0), and the saddle point holds with this utility.
-- Experiment 4: with aggregated coefficients 0.5-1 % of the discounted paths dip below the floor delta H/r; wealth stays positive.
+- Experiment 4: with aggregated coefficients up to 0.9 % of the discounted paths dip below the floor delta H/r; wealth stays positive.
   The cause (a_hat noise at window 0.5 years versus time-step error) was not isolated.
 - Experiment 3, KS test with aggregated coefficients rejects: the cause is the bias of the finite-window aggregator (mean lambda
   under P* is 3.97e-4); a dt-refinement of that test was not performed.
