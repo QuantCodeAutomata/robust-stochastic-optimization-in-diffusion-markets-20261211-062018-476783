@@ -1,0 +1,45 @@
+{
+  "configuration": {
+    "paths_per_law": 10000,
+    "full_paper_paths": 10000,
+    "dt": 0.0003968253968253968,
+    "horizons": [
+      0.5,
+      1.0,
+      2.0
+    ],
+    "n_range": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "vol_window_years": 0.02,
+    "n_laws": 11,
+    "runtime_s": 187.63052892684937
+  },
+  "lemma_3_1_identities_d1": {
+    "max_abs_beta_a_beta_minus_kappa2": 3.469446951953614e-18,
+    "min_minB_beta_b_minus_kappa2": 0.0,
+    "beta_at_astar_minus_bstar_over_astar": 0.0
+  },
+  "slope_T1_n2_7_mean_over_laws": -1.0876069394055607,
+  "slope_T1_n2_7_min": -1.2308465411839398,
+  "slope_T1_n2_7_max": -0.9202984389709128,
+  "slope_T1_n2_5_mean_over_laws": -0.8787502299321843,
+  "slope_T1_n2_5_min": -1.0978340206216992,
+  "slope_T1_n2_5_max": -0.6022579419028,
+  "theory_slope": -1.3862943611198906,
+  "lambda_neg_fraction_max_over_laws": 0.0,
+  "lambda_oracle_neg_fraction_max_over_laws": 0.0,
+  "lambda_oracle_mean_at_Pstar": 0.0,
+  "lambda_estimated_mean_at_Pstar": 0.00039744191308184365,
+  "max_pointwise_sq_error_nmax": 1.151718970942371e-05,
+  "max_card_n2_T2": 22.0,
+  "max_card_n7_T2": 1305.0,
+  "e_hat_n5_over_T[0.5]_mean_over_laws": 2.8371095269497613e-05,
+  "e_hat_n5_over_T[1.0]_mean_over_laws": 2.7792816057308758e-05,
+  "e_hat_n5_over_T[2.0]_mean_over_laws": 2.8398869092288094e-05
+}
