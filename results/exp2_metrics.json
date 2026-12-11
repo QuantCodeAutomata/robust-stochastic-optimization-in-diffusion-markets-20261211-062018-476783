@@ -18,7 +18,7 @@
     ],
     "vol_window_years": 0.02,
     "n_laws": 11,
-    "runtime_s": 187.63052892684937
+    "runtime_s": 190.9807586669922
   },
   "lemma_3_1_identities_d1": {
     "max_abs_beta_a_beta_minus_kappa2": 3.469446951953614e-18,
@@ -31,6 +31,9 @@
   "slope_T1_n2_5_mean_over_laws": -0.8787502299321843,
   "slope_T1_n2_5_min": -1.0978340206216992,
   "slope_T1_n2_5_max": -0.6022579419028,
+  "slope_T1_n4_6_mean_over_laws": -1.303426928963095,
+  "slope_T1_n4_6_min": -1.4121413081456105,
+  "slope_T1_n4_6_max": -1.1338622111611372,
   "theory_slope": -1.3862943611198906,
   "lambda_neg_fraction_max_over_laws": 0.0,
   "lambda_oracle_neg_fraction_max_over_laws": 0.0,
