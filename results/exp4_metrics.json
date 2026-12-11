@@ -1,8 +1,8 @@
 {
-  "n_paths": 5000,
+  "n_paths": 40000,
   "dt": 0.005,
   "vol_window": 0.5,
-  "runtime_s": 458.0611832141876,
+  "runtime_s": 3672.610650539398,
   "deterministic": [
     {
       "regime": "discounted",

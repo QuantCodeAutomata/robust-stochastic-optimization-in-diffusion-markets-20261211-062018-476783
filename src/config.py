@@ -79,7 +79,7 @@ EXP4_DT = 1.0 / 200.0  # time step (years) of the strategy simulation; not speci
 EXP4_T_MAX_DISC = 60.0  # truncation horizon (years), rho = 0.03
 EXP4_T_MAX_UNDISC = 60.0  # truncation horizon (years), rho = 0
 EXP4_N_PATHS_PAPER = 100000  # paths per law
-EXP4_N_PATHS_RUN = 5000  # executed paths per law
+EXP4_N_PATHS_RUN = 40000  # executed paths per law
 EXP4_CHUNK = 1000  # paths per chunk
 EXP4_VOL_WINDOW = 0.5  # differencing window (years) of the volatility aggregator, Lemma 3.2; not specified in the paper
 EXP4_ETA_MIN = 1e-3  # lower end of the eta = y h^(1-gamma) grid for the dual value
